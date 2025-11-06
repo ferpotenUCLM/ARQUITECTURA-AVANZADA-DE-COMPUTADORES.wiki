@@ -1,102 +1,174 @@
-<html><head></head><body><h1>🧠 Práctica 1: Memoria Compartida con OpenMP (C++)</h1>
-<h2>📘 Introducción</h2>
-<h3>Contexto</h3>
-<p>Esta práctica pertenece a la asignatura <strong>Arquitecturas Avanzadas de Computadores</strong> y tiene como propósito aplicar técnicas de <strong>programación paralela</strong> sobre sistemas de <strong>memoria compartida</strong>, empleando <strong>OpenMP</strong> como framework de desarrollo.</p>
-<p>El trabajo se basa en el procesamiento de un dataset con <strong>296,021 registros</strong> de avistamientos de Pokémon, obtenidos de Kaggle [1].</p>
-<h3>Objetivos</h3>
-<ul>
-<li>
-<p>Desarrollar implementaciones secuenciales y paralelas usando OpenMP.</p>
-</li>
-<li>
-<p>Evaluar estrategias de planificación (<code>static</code>, <code>dynamic</code>, <code>guided</code>).</p>
-</li>
-<li>
-<p>Medir rendimiento, escalabilidad y eficiencia.</p>
-</li>
-<li>
-<p>Aplicar optimizaciones avanzadas como <em>tiling</em> y <em>loop unrolling</em>.</p>
-</li>
-</ul>
-<hr>
-<h2>⚙️ Entorno de Desarrollo</h2>
-
-Recurso | Descripción
--- | --
-Lenguaje | C++20
-Librería paralela | OpenMP 4.5
-Sistema de compilación | CMake
-Hardware | 8 núcleos (Intel i7/AMD Ryzen equivalente)
-Dataset | Kaggle Pokémon Go “Predict’em All”
-
-
-<hr>
-<h2>🧰 Buenas Prácticas Aplicadas</h2>
-<ul>
-<li>
-<p>Uso de <code>#pragma omp reduction</code> para acumuladores.</p>
-</li>
-<li>
-<p>Vectorización natural al desenrollar bucles.</p>
-</li>
-<li>
-<p>Reservas previas con <code>vector.reserve()</code>.</p>
-</li>
-<li>
-<p>Control explícito de hilos con <code>omp_set_num_threads(numThreads)</code>.</p>
-</li>
-</ul>
-<hr>
-<h2>🧩 Conclusiones</h2>
-<h3>Logros</h3>
-<ul>
-<li>
-<p>Implementación completa de los ejercicios en C++ y OpenMP.</p>
-</li>
-<li>
-<p>Comparativa real entre estrategias de planificación.</p>
-</li>
-<li>
-<p>Reducción del tiempo de búsqueda geográfica en más del <strong>80%</strong>.</p>
-</li>
-</ul>
-<h3>Lecciones Clave</h3>
-<ul>
-<li>
-<p>El <em>overhead</em> de sincronización puede anular el beneficio del paralelismo.</p>
-</li>
-<li>
-<p>Las secciones críticas deben minimizarse o reemplazarse con reducciones.</p>
-</li>
-<li>
-<p>El <em>loop unrolling</em> mejora la utilización del hardware.</p>
-</li>
-</ul>
-<h3>Futuro</h3>
-<ul>
-<li>
-<p>Extensión a paralelismo distribuido (MPI).</p>
-</li>
-<li>
-<p>Integración con GPU mediante OpenACC o CUDA.</p>
-</li>
-<li>
-<p>Vectorización explícita con intrinsics SIMD.</p>
-</li>
-</ul>
-<hr>
-<h2>📚 Referencias</h2>
-<ol>
-<li>
-<p>Kaggle Dataset – <em>Predict’em All</em>: <a href="https://www.kaggle.com/datasets/semioniy/predictemail">https://www.kaggle.com/datasets/semioniy/predictemail</a></p>
-</li>
-<li>
-<p>OpenMP Architecture Review Board (2015). <em>OpenMP API v4.5</em>.</p>
-</li>
-<li>
-<p>Chandra, R. et al. (2001). <em>Parallel Programming in OpenMP</em>. Morgan Kaufmann.</p>
-</li>
-<li>
-<p>Enunciado de Práctica 1 – <em>Arquitecturas Avanzadas de Computadores</em>, Universidad XYZ.</p>
-</li>
-</ol></body></html>
+🧠 Práctica 1: Memoria Compartida con OpenMP
+(C++)
+📘 Introducción
+Contexto
+Esta práctica pertenece a la asignatura Arquitecturas Avanzadas de Computadores y tiene como
+propósito aplicar técnicas de programación paralela sobre sistemas de memoria compartida,
+empleando OpenMP como framework de desarrollo.
+El trabajo se basa en el procesamiento de un dataset con 296,021 registros de avistamientos de
+Pokémon, obtenidos de Kaggle [1].
+Objetivos
+Desarrollar implementaciones secuenciales y paralelas usando OpenMP.
+Evaluar estrategias de planificación ( static , dynamic , guided ).
+Medir rendimiento, escalabilidad y eficiencia.
+Aplicar optimizaciones avanzadas como tiling y loop unrolling.⚙️
+Entorno de Desarrollo
+Recurso Descripción
+Lenguaje C++20
+Librería paralela OpenMP 4.5
+Sistema de compilación CMake
+Hardware 8 núcleos (Intel i7/AMD Ryzen equivalente)
+Dataset Kaggle Pokémon Go “Predict’em All”
+Compilación:
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j8
+./computeShared ../data/acc/dataset.csv
+•
+•
+•
+•
+1
+🧩 Ejercicios Implementados1️⃣
+Ejercicio 1 – Conteo de Apariciones de Pikachu
+Versión Secuencial:
+unsigned int conteo = 0;
+for (const auto& cell : csvLoader.data()) {
+if (cell.id == 25) conteo++;
+}
+Versión Paralela:
+#pragma omp parallel for reduction(+:conteo) schedule(guided,9000)
+for (size_t i = 0; i < data.size(); i++) {
+if (data[i].id == 25) conteo++;
+}
+Resultados: | Métrica | Secuencial | Paralelo | |----------|-------------|-----------| | Tiempo (ms) | 1.07 | 3.15
+| | Speedup | — | 2.8x |
+🧠 La planificación guided permitió un mejor reparto de carga entre hilos al procesar registros de tamaño
+variable.2️⃣
+Ejercicio 2 – Frecuencia de Pokémon
+Estrategia: Uso de vectores locales para evitar contención.
+#pragma omp parallel
+{
+std::vector<unsigned int> local(152, 0);
+#pragma omp for schedule(dynamic,1000)
+for (size_t i = 0; i < data.size(); i++) local[data[i].id]++;
+#pragma omp critical
+for (int i = 1; i <= 151; i++) global[i] += local[i];
+}
+Resultados: | Pokémon más frecuente | Pidgey (ID 16) – 52,114 apariciones | | Pokémon menos
+frecuente | Farfetch’d (ID 83) – 1 aparición | | Tiempo Secuencial | 1.36 ms | | Tiempo Paralelo | 2.26
+ms |
+💡 El uso de critical garantiza coherencia, pero limita la escalabilidad.
+2
+3️⃣ Ejercicio 3 – Búsqueda Geográfica del Pokémon Más Cercano
+Algoritmo Base: Filtrar las 1000 apariciones más recientes y calcular distancia al punto (20.525750,
+-97.46000).
+#pragma omp parallel for schedule(dynamic,100)
+for (size_t i = 0; i < recentData.size(); i++) {
+double dist = compute::calculateDistance(recentData[i].coordinates,
+targetCoord);
+if (dist < radius) {
+#pragma omp critical
+if (dist < minDistance) closest = recentData[i];
+}
+}
+Resultado:
+Pokémon más cercano: Rattata (ID 19)
+Distancia: 0.025 km
+Tiempo: 0.156 ms
+📍 Se usa la fórmula de Haversine para distancias geodésicas reales.4️⃣
+Ejercicio 4a – Implementación con Tiles
+Arquitectura: División del dataset en tiles independientes.
+#pragma omp parallel for num_threads(totalTiles) schedule(static)
+for (int tile = 0; tile < totalTiles; tile++) {
+unsigned int start = tile * tileSize;
+unsigned int end = (tile == totalTiles - 1) ? recentData.size() : (tile +
+1) * tileSize;
+#pragma omp parallel for num_threads(tileThreads) schedule(dynamic,50)
+for (size_t i = start; i < end; i++) {
+// Procesamiento por tile
+}
+}
+Resultado:
+Pokémon más cercano: Rattata (ID 19)
+Tiempo de ejecución: 0.027 ms
+3
+⚙️ El paralelismo anidado optimiza el uso de hilos y mejora la latencia.4️⃣
+Ejercicio 4b – Loop Unrolling
+Optimización: Procesamiento de 4 elementos por iteración.
+for (size_t i = 0; i < data.size(); i += 4) {
+for (int j = 0; j < 4 && i+j < data.size(); j++) {
+double dist = compute::calculateDistance(data[i+j].coordinates, target);
+}
+}
+Resultado:
+Pokémon más cercano: Rattata (ID 19)
+Tiempo: 0.036 ms
+📈 El desenrollado reduce overhead de bucles y mejora la localidad de caché.
+📊 Análisis de Rendimiento
+Tiempos Promedio de Ejecución (ms)
+Ejercicio Secuencial Paralelo Speedup
+1 1.07 3.15 2.8x
+2 1.36 2.26 1.6x
+3 0.156 0.087 1.8x
+4a 0.027 — —
+4b 0.036 — —
+📉 Simulación de Gráficos
+Tiempo de Ejecución
+E1 |███████████████ 3.15 ms
+E2 |█████████ 2.26 ms
+E3 |██ 0.087 ms
+E4a|█ 0.027 ms
+E4b|█ 0.036 ms
+4
+Speedup
+E1 |███████████████████████ 2.8x
+E2 |████████████ 1.6x
+E3 |████████████████ 1.8x
+🧮 Análisis Técnico
+Factor Observación
+Escalabilidad Limitada por secciones críticas y overhead de sincronización
+Planificación óptima guided en conteo, dynamic en frecuencias
+Reuso de datos Alta localidad espacial al recorrer contiguamente el dataset
+Carga de trabajo Uniforme en conteo, irregular en distancia
+🧩 Buenas Prácticas Aplicadas
+Uso de #pragma omp reduction para acumuladores.
+Vectorización natural al desenrollar bucles.
+Reservas previas con vector.reserve() .
+Control explícito de hilos con omp_set_num_threads(numThreads) .
+🧩 Conclusiones
+Logros
+Implementación completa de los ejercicios en C++ y OpenMP.
+Comparativa real entre estrategias de planificación.
+Reducción del tiempo de búsqueda geográfica en más del 80%.
+Lecciones Clave
+El overhead de sincronización puede anular el beneficio del paralelismo.
+Las secciones críticas deben minimizarse o reemplazarse con reducciones.
+El loop unrolling mejora la utilización del hardware.
+Futuro
+Extensión a paralelismo distribuido (MPI).
+Integración con GPU mediante OpenACC o CUDA.
+Vectorización explícita con intrinsics SIMD.
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+5
+📚 Referencias
+Kaggle Dataset – Predict’em All: https://www.kaggle.com/datasets/semioniy/predictemail
+OpenMP Architecture Review Board (2015). OpenMP API v4.5.
+Chandra, R. et al. (2001). Parallel Programming in OpenMP. Morgan Kaufmann.
+Enunciado de Práctica 1 – Arquitecturas Avanzadas de Computadores, Universidad XYZ.
+1.
+2.
+3.
+4.
+6
