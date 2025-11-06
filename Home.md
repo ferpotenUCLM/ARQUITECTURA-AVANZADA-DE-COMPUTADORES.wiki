@@ -1,5 +1,5 @@
 <h1><strong>Memoria Técnica – Práctica 1: Programación en Memoria Compartida (C++ / OpenMP)</strong></h1>
-<p><strong>Autor:</strong> Fernando [Apellido]<br>
+<p><strong>Autor:</strong> Fernando Potenciano Santiago<br>
 <strong>Asignatura:</strong> Arquitecturas Avanzadas de Computadores<br>
 <strong>Curso:</strong> 2025</p>
 <hr>
