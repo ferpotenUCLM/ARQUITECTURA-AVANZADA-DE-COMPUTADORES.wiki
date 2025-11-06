@@ -98,21 +98,21 @@ Tiempo Paralelo : 2.26 ms .
 
 ```cpp
 
-    #pragma omp parallel for schedule(dynamic, 100)
-    for (size_t i = 0; i < recentData.size(); i++) {
-        double distance = compute::calculateDistance(recentData[i].coordinates, targetCoordenad); 
+#pragma omp parallel for schedule(dynamic, 100)
+for (size_t i = 0; i < recentData.size(); i++) {
+   double distance = compute::calculateDistance(recentData[i].coordinates, targetCoordenad); 
         //calculamos las distancia entre las coordenadas y el target
-        if (distance <= radio) {
-            #pragma omp critical
-            {
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    closestPokemon = recentData[i];
-                    enocntrado = true;
-                }
-            }
-        }
-    }
+   if (distance <= radio) {
+   #pragma omp critical
+   {
+      if (distance < minDistance) {
+         minDistance = distance;
+         closestPokemon = recentData[i];
+         enocntrado = true;
+         }
+      }
+   }
+}
 ```
 
 **Resultado:**
