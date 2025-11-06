@@ -2,7 +2,7 @@
 
 ## Introducción
 
-### Contexto
+### Descripcion Resumida de la Práctica
 Esta práctica pertenece a la asignatura **Arquitecturas Avanzadas de Computadores** y tiene como propósito aplicar técnicas de **programación paralela** sobre sistemas de **memoria compartida**, empleando **OpenMP** como framework de desarrollo.
 
 El trabajo se basa en el procesamiento de un dataset con **296,021 registros** de avistamientos de Pokémon, obtenidos de Kaggle [1].
@@ -197,7 +197,7 @@ E3 |████████████████ 1.8x
 
 ---
 
-## 🧮 Análisis Técnico
+## Análisis Técnico
 
 | Factor | Observación |
 |---------|--------------|
@@ -208,7 +208,7 @@ E3 |████████████████ 1.8x
 
 ---
 
-## 🧰 Buenas Prácticas Aplicadas
+## Buenas Prácticas Aplicadas
 
 - Uso de `#pragma omp reduction` para acumuladores.
 - Vectorización natural al desenrollar bucles.
@@ -217,7 +217,7 @@ E3 |████████████████ 1.8x
 
 ---
 
-## 🧩 Conclusiones
+## Conclusiones
 
 ### Logros
 - Implementación completa de los ejercicios en C++ y OpenMP.
@@ -236,7 +236,7 @@ E3 |████████████████ 1.8x
 
 ---
 
-## 📚 Referencias
+## Referencias
 
 1. Kaggle Dataset – *Predict’em All*: https://www.kaggle.com/datasets/semioniy/predictemail  
 2. OpenMP Architecture Review Board (2015). *OpenMP API v4.5*.  
