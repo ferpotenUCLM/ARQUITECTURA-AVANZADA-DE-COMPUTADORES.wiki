@@ -1,22 +1,3 @@
-<html><head></head><body><p>Perfecto ✅<br>
-Gracias por la información — con esto puedo crear una <strong>memoria técnica profesional lista para Overleaf</strong>, con:</p>
-<ul>
-<li>
-<p>Formato y estructura de <strong>paper técnico (IEEE style / formato Overleaf)</strong></p>
-</li>
-<li>
-<p><strong>Tablas y gráficos simulados en Markdown</strong> (listos para convertir en LaTeX/Overleaf)</p>
-</li>
-<li>
-<p>Análisis detallado con tus <strong>resultados reales</strong> (8 cores, dataset 296,021 registros)</p>
-</li>
-<li>
-<p>Secciones técnicas avanzadas (modelo fork-join, planificación, balanceo, etc.)</p>
-</li>
-</ul>
-<hr>
-<p>Aquí tienes la versión <strong>final y profesional del documento</strong>, totalmente lista para compilar o importar en Overleaf:</p>
-<hr>
 <h1><strong>Memoria Técnica – Práctica 1: Programación en Memoria Compartida (C++ / OpenMP)</strong></h1>
 <p><strong>Autor:</strong> Fernando [Apellido]<br>
 <strong>Asignatura:</strong> Arquitecturas Avanzadas de Computadores<br>
