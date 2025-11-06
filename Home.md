@@ -177,7 +177,7 @@ Tiempo: 0.036 ms
 | 4a | 0.027 | — | — |
 | 4b | 0.036 | — | — |
 
-### 📉 Simulación de Gráficos
+### Gráficos
 
 #### Tiempo de Ejecución
 ```
