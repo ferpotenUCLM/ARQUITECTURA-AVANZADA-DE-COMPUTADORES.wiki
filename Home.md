@@ -60,7 +60,7 @@ for (size_t i = 0; i < data.size(); i++) {
 | Tiempo (ms) | 1.07 | 3.15 |
 | Speedup | — | 2.8x (+lento)|
 
-*La planificación `guided` permitió un mejor reparto de carga entre hilos al procesar registros de tamaño variable.*
+*La planificación `guided` permitió un mejor reparto de carga entre hilos al procesar registros de tamaño variable que `static` o `dynamic`.*
 
 ---
 
