@@ -1,6 +1,6 @@
-# 🧠 Práctica 1: Memoria Compartida con OpenMP (C++)
+# Práctica 1: Memoria Compartida con OpenMP (C++)
 
-## 📘 Introducción
+## Introducción
 
 ### Contexto
 Esta práctica pertenece a la asignatura **Arquitecturas Avanzadas de Computadores** y tiene como propósito aplicar técnicas de **programación paralela** sobre sistemas de **memoria compartida**, empleando **OpenMP** como framework de desarrollo.
@@ -15,7 +15,7 @@ El trabajo se basa en el procesamiento de un dataset con **296,021 registros** d
 
 ---
 
-## ⚙️ Entorno de Desarrollo
+## Entorno de Desarrollo
 
 | Recurso | Descripción |
 |----------|-------------|
@@ -34,9 +34,9 @@ make -j8
 
 ---
 
-## 🧩 Ejercicios Implementados
+## Ejercicios Implementados
 
-### 1️⃣ Ejercicio 1 – Conteo de Apariciones de Pikachu
+### Ejercicio 1 – Conteo de Apariciones de Pikachu
 
 **Versión Secuencial:**
 ```cpp
@@ -60,11 +60,11 @@ for (size_t i = 0; i < data.size(); i++) {
 | Tiempo (ms) | 1.07 | 3.15 |
 | Speedup | — | 2.8x |
 
-🧠 *La planificación `guided` permitió un mejor reparto de carga entre hilos al procesar registros de tamaño variable.*
+*La planificación `guided` permitió un mejor reparto de carga entre hilos al procesar registros de tamaño variable.*
 
 ---
 
-### 2️⃣ Ejercicio 2 – Frecuencia de Pokémon
+### Ejercicio 2 – Frecuencia de Pokémon
 
 **Estrategia:** Uso de vectores locales para evitar contención.
 
@@ -86,11 +86,11 @@ for (size_t i = 0; i < data.size(); i++) {
 | Tiempo Secuencial | 1.36 ms |
 | Tiempo Paralelo | 2.26 ms |
 
-💡 *El uso de `critical` garantiza coherencia, pero limita la escalabilidad.*
+*El uso de `critical` garantiza coherencia, pero limita la escalabilidad.*
 
 ---
 
-### 3️⃣ Ejercicio 3 – Búsqueda Geográfica del Pokémon Más Cercano
+### Ejercicio 3 – Búsqueda Geográfica del Pokémon Más Cercano
 
 **Algoritmo Base:** Filtrar las 1000 apariciones más recientes y calcular distancia al punto (20.525750, -97.46000).
 
@@ -112,11 +112,11 @@ Distancia: 0.025 km
 Tiempo: 0.156 ms
 ```
 
-📍 *Se usa la fórmula de Haversine para distancias geodésicas reales.*
+*Se usa la fórmula de Haversine para distancias geodésicas reales.*
 
 ---
 
-### 4️⃣ Ejercicio 4a – Implementación con Tiles
+### Ejercicio 4a – Implementación con Tiles
 
 **Arquitectura:** División del dataset en *tiles* independientes.
 
@@ -139,11 +139,11 @@ Pokémon más cercano: Rattata (ID 19)
 Tiempo de ejecución: 0.027 ms
 ```
 
-⚙️ *El paralelismo anidado optimiza el uso de hilos y mejora la latencia.*
+*El paralelismo anidado optimiza el uso de hilos y mejora la latencia.*
 
 ---
 
-### 4️⃣ Ejercicio 4b – Loop Unrolling
+### Ejercicio 4b – Loop Unrolling
 
 **Optimización:** Procesamiento de 4 elementos por iteración.
 
@@ -161,11 +161,11 @@ Pokémon más cercano: Rattata (ID 19)
 Tiempo: 0.036 ms
 ```
 
-📈 *El desenrollado reduce overhead de bucles y mejora la localidad de caché.*
+*El desenrollado reduce overhead de bucles y mejora la localidad de caché.*
 
 ---
 
-## 📊 Análisis de Rendimiento
+## Análisis de Rendimiento
 
 ### Tiempos Promedio de Ejecución (ms)
 
