@@ -58,7 +58,7 @@ for (size_t i = 0; i < data.size(); i++) {
 | Métrica | Secuencial | Paralelo |
 |----------|-------------|-----------|
 | Tiempo (ms) | 1.07 | 3.15 |
-| Speedup | — | 2.8x (+lento)|
+| Speedup | — | 2.9x (+lento)|
 
 *La planificación `guided` permitió un mejor reparto de carga entre hilos al procesar registros de tamaño variable que `static` o `dynamic`.*
 
