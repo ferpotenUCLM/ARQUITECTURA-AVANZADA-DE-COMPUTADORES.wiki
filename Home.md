@@ -22,7 +22,7 @@ El trabajo se basa en el procesamiento de un dataset con **296,021 registros** d
 | Lenguaje | C++20 |
 | Librería paralela | OpenMP 4.5 |
 | Sistema de compilación | CMake |
-| Hardware | 8 núcleos (Intel i7/AMD Ryzen equivalente) |
+| Hardware | 8 núcleos (Intel(R) Core i7) |
 | Dataset | Kaggle Pokémon Go “Predict’em All” |
 
 Compilación:
