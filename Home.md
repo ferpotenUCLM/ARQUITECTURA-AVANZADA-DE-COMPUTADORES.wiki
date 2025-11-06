@@ -82,10 +82,10 @@ for (size_t i = 0; i < data.size(); i++) {
 
 **Resultados:**
 ```
-| Pokémon más frecuente | Pidgey (ID 16) – 52,114 apariciones |
-| Pokémon menos frecuente | Farfetch’d (ID 83) – 1 aparición |
-| Tiempo Secuencial | 1.36 ms |
-| Tiempo Paralelo | 2.26 ms |
+Pokémon más frecuente : Pidgey (ID 16) – 52,114 apariciones .
+Pokémon menos frecuente :  Farfetch’d (ID 83) – 1 aparición .
+Tiempo Secuencial : 1.36 ms .
+Tiempo Paralelo : 2.26 ms .
 ```
 
 *El uso de `critical` garantiza coherencia, pero limita la escalabilidad.*
