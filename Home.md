@@ -170,11 +170,34 @@ Tiempo de ejecución: 0.027 ms
 **Optimización:** Procesamiento de 4 elementos por iteración.
 
 ```cpp
-for (size_t i = 0; i < data.size(); i += 4) {
-  for (int j = 0; j < 4 && i+j < data.size(); j++) {
-    double dist = compute::calculateDistance(data[i+j].coordinates, target);
-  }
-}
+    #pragma omp parallel for schedule(dynamic, 50)
+    for (size_t i = 0; i < recentData.size(); i += 4) {
+        double localMin = std::numeric_limits<double>::max();
+        compute::CellType localClosest;
+        bool localFound = false;
+
+        // Loop unrolling manual: procesar 4 elementos por iteración
+        for (int j = 0; j < 4 && (i + j) < recentData.size(); j++) {
+            double distance = compute::calculateDistance(recentData[i + j].coordinates, targetCoord);
+            if (distance <= radio && distance < localMin) {
+                localMin = distance;
+                localClosest = recentData[i + j];
+                localFound = true;
+            }
+        }
+
+        // Combinar resultados locales
+        if (localFound) {
+            #pragma omp critical
+            {
+                if (localMin < minDistance) {
+                    minDistance = localMin;
+                    closestPokemon = localClosest;
+                    found = true;
+                }
+            }
+        }
+    }
 ```
 
 **Resultado:**
