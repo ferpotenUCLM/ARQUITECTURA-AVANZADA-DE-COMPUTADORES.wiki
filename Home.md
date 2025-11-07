@@ -121,9 +121,6 @@ Pokémon más cercano: Rattata (ID 19)
 Distancia: 0.025 km
 Tiempo: 0.156 ms
 ```
-
-*Se usa la fórmula de Haversine para distancias geodésicas reales.*
-
 ---
 
 ### Ejercicio 4a – Implementación con Tiles
