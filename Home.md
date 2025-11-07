@@ -130,14 +130,29 @@ Tiempo: 0.156 ms
 ```cpp
 #pragma omp parallel for num_threads(totalTiles) schedule(static)
 for (int tile = 0; tile < totalTiles; tile++) {
-  unsigned int start = tile * tileSize;
-  unsigned int end = (tile == totalTiles - 1) ? recentData.size() : (tile + 1) * tileSize;
-
-  #pragma omp parallel for num_threads(tileThreads) schedule(dynamic,50)
-  for (size_t i = start; i < end; i++) {
-     // Procesamiento por tile
-  }
-}
+      unsigned int tileTam = recentData.size() / totalTiles;
+      unsigned int tileIncio = tile * tileTam;
+      unsigned int tileFIN;
+      if (tile == totalTiles - 1) {
+         tileFIN = recentData.size();
+      } else {
+         tileFIN = (tile + 1) * tileTam;
+      }
+      #pragma omp parallel for num_threads(tileThreads) schedule(dynamic, 50)
+      for (size_t i = tileIncio; i < tileFIN; i++) {
+        double distance = compute::calculateDistance(recentData[i].coordinates, targetCoord);
+        if (distance <= radio) {
+            #pragma omp critical
+            {
+               if (distance < minDistance) {
+                   minDistance = distance;
+                   closestPokemon = recentData[i];
+                   found = true;
+                }
+            }
+         }
+      }
+   }
 ```
 
 **Resultado:**
