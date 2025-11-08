@@ -245,7 +245,7 @@ E3 |████████████████ 1.8x
 ## Análisis Técnico
 
 | Factor | Observación |
-|---------|--------------|closestPokemon
+|---------|--------------|
 | Escalabilidad | Limitada por secciones críticas y overhead de sincronización |
 | Planificación óptima | `guided` en conteo, `dynamic` en frecuencias |
 | Reuso de datos | Alta localidad espacial al recorrer contiguamente el dataset |
@@ -264,7 +264,7 @@ E3 |████████████████ 1.8x
 
 ## Conclusiones
 
-### Implementaciones
+### Logros
 - Implementación completa de los ejercicios en C++ y OpenMP.
 - Comparativa real entre estrategias de planificación.
 - Reducción del tiempo de búsqueda geográfica en más del **80%**.
@@ -273,6 +273,11 @@ E3 |████████████████ 1.8x
 - El *overhead* de sincronización puede anular el beneficio del paralelismo.
 - Las secciones críticas deben minimizarse o reemplazarse con reducciones.
 - El *loop unrolling* mejora la utilización del hardware.
+
+### Futuro
+- Extensión a paralelismo distribuido (MPI).
+- Integración con GPU mediante OpenACC o CUDA.
+- Vectorización explícita con intrinsics SIMD.
 
 ---
 
