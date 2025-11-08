@@ -274,11 +274,6 @@ E3 |████████████████ 1.8x
 - Las secciones críticas deben minimizarse o reemplazarse con reducciones.
 - El *loop unrolling* mejora la utilización del hardware.
 
-### Futuro
-- Extensión a paralelismo distribuido (MPI).
-- Integración con GPU mediante OpenACC o CUDA.
-- Vectorización explícita con intrinsics SIMD.
-
 ---
 
 ## Referencias
