@@ -278,7 +278,8 @@ E3 |████████████████ 1.8x
 
 ## Referencias
 
-1. Kaggle Dataset – *Predict’em All*: https://www.kaggle.com/datasets/semioniy/predictemail  
-2. OpenMP Architecture Review Board (2015). *OpenMP API v4.5*.  
-3. Chandra, R. et al. (2001). *Parallel Programming in OpenMP*. Morgan Kaufmann.  
-4. Enunciado de Práctica 1 – *Arquitecturas Avanzadas de Computadores*, Universidad XYZ.
+1. Kaggle Dataset – *Predict’em All*: https://www.kaggle.com/datasets/semioniy/predictemall
+2. https://www.openmp.org/wp-content/uploads/OpenMP-4.5-1115-CPP-web.pdf (Guía de referencia oficial)
+3. https://es.wikipedia.org/wiki/OpenMP# (Historia y comandos útiles de configuración)
+4. https://610yilingliu.github.io/tags/#OpenMP
+
