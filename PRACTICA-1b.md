@@ -9,7 +9,7 @@
 
 ## ÍNDICE
 
-1. [Resumen Ejecutivo](#1-resumen-ejecutivo)
+1. [Resumen Práctica](#1-resumen-practica)
 2. [Configuración del Entorno de Desarrollo](#2-configuración-del-entorno-de-desarrollo)
 3. [Arquitectura del Sistema](#3-arquitectura-del-sistema)
 4. [Análisis del Dataset Pokémon Go](#4-análisis-del-dataset-pokémon-go)
@@ -23,7 +23,7 @@
 
 ---
 
-## 1. RESUMEN EJECUTIVO
+## 1. RESUMEN PRACTICA
 
 Este informe documenta la implementación de una solución de computación distribuida utilizando OpenMPI para procesar un dataset de ~293,000 avistamientos de Pokémon. El sistema está diseñado para ejecutarse en un mini-cluster de 4 máquinas virtuales, resolviendo dos problemas fundamentales:
 
