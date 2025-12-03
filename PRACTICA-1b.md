@@ -144,9 +144,11 @@ target_link_libraries(computeDistributed PUBLIC
     MPI::MPI_CXX
 )
 
+# Configuración MPI estándar
 target_include_directories(computeDistributed PUBLIC ${MPI_CXX_INCLUDE_PATH})
 target_compile_options(computeDistributed PUBLIC ${MPI_CXX_COMPILE_FLAGS})
 target_link_libraries(computeDistributed PUBLIC ${MPI_CXX_LIBRARIES})
+
 ```
 
 **Compilación y despliegue:**
