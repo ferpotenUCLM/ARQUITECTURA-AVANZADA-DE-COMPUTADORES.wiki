@@ -201,7 +201,6 @@ struct DistributedPokemon {
     std::string appearedLocalTime;
     std::string continent;
     
-    // Serialización para transmisión MPI
     std::string serialize() const {
         std::stringstream ss;
         ss << id << "," << coordinates.x << "," << coordinates.y << "," 
