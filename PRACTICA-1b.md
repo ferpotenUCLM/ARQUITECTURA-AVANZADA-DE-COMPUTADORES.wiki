@@ -182,7 +182,7 @@ El sistema sigue un patrón maestro-esclavo con el nodo root (rank=0) coordinand
            │ MPI_Send       │                 │ MPI_Recv
            ▼                ▼                 ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                 NODOS TRABAJADORES (Ranks 1-15)             │
+│                 NODOS TRABAJADORES (Ranks 1-5)             │
 │  ┌─────────────┐  ┌─────────────┐  ┌──────────────────┐  │
 │  │ Recibir     │─▶│ Procesar    │─▶│ Enviar           │  │
 │  │ Datos       │  │ Localmente  │  │ Resultados       │  │
