@@ -270,6 +270,18 @@ std::string determineContinent(const glm::dvec2& coords) {
 El sistema utiliza `CSVLoader.h` con validación robusta:
 
 ```cpp
+#pragma once
+
+#include <string>
+#include <vector>
+#include <fstream>
+#include <sstream>
+#include <iostream>
+#include <algorithm>
+#include <stdexcept>
+
+#include "Compute.h"
+
 namespace compute {
     struct CellType {
         unsigned int id;
@@ -281,6 +293,8 @@ namespace compute {
     class CSVLoader {
     public:
         CSVLoader(const std::string& filePath) {
+            std::cout << "[...] Abriendo archivo: " << filePath << std::endl;
+            
             std::ifstream file(filePath);
             if (!file.is_open()) {
                 throw std::runtime_error("No se pudo abrir el archivo: " + filePath);
@@ -317,20 +331,26 @@ namespace compute {
                     
                     _values.push_back(cell);
                 } catch (const std::exception& e) {
-                    std::cerr << "⚠️ Error en línea " << lineNum << ": " << e.what() 
+                    std::cerr << " Error en línea " << lineNum << ": " << e.what() 
                               << " - Saltando registro" << std::endl;
                     continue;
                 }
             }
             
-            // Ordenar por timestamp descendente
             std::sort(_values.begin(), _values.end(), [](const Cell& a, const Cell& b) {
                 return a.appearedLocalTime > b.appearedLocalTime;
             });
             
-            std::cout << "✅ Cargados " << _values.size() << " registros" << std::endl;
-        }
+            std::cout << " Cargados " << _values.size() << " registros" << std::endl;
+        } 
+
+        const std::vector<Cell>& data() const { return _values; }
+
+    protected:
+        std::vector<Cell> _values;
     };
+
+    using ExerciseLoader = CSVLoader<CellType>;
 }
 ```
 
