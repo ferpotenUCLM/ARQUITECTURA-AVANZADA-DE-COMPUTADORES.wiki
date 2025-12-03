@@ -155,14 +155,11 @@ target_link_libraries(computeDistributed PUBLIC ${MPI_CXX_LIBRARIES})
 ```bash
 # Compilación local
 mkdir build && cd build
-cmake .. && make -j4
-
-# Transferencia al cluster
-scp computeDistributed vmuser@AAC15-public:/home/vmuser/
-scp dataset.csv vmuser@AAC15-public:/home/vmuser/
+cmake .. -DCMAKE_BUILD_TYPE=Debug
+make -j4
 
 # Ejecución distribuida
-mpirun --hostfile hostfile -np 16 ./computeDistributed dataset.csv
+mpirun --oversubscribe -np 6 --hostfile ./hostfile ./computeDistributed/computeDistributed/data/acc/dataset.csv 
 ```
 
 ---
