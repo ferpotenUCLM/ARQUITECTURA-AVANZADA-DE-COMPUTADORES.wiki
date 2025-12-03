@@ -83,10 +83,10 @@ ssh -i AAC15.key vmuser@AAC15-public
 ssh -i AAC15.key -t vmuser@AAC15-public "ssh AAC15-2"
 
 # Transferencia de archivos
-scp -i AAC15.key computeDistributed vmuser@AAC15-public:/home/vmuser/
-scp -i AAC15.key dataset.csv vmuser@AAC15-public:/home/vmuser/
+scp -q -r ./libDomain vmuser@AAC15-2:~/aac-practicas/
+scp -q -r ./computeDistributed vmuser@AAC15-2:~/aac-practicas/
+scp -q ./CMakeLists.txt vmuser@AAC15-2:~/aac-practicas/
 ```
-
 ### 2.3 Instalación de Dependencias
 
 ```bash
