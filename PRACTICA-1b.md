@@ -222,7 +222,7 @@ struct DistributedPokemon {
 };
 ```
 
-**Justificación técnica:** OpenMPI no soporta directamente tipos derivados con `std::string` debido a su naturaleza dinámica. La serialización manual a formato CSV textual permite transmisión segura y portable.
+**Serialización:** OpenMPI no soporta directamente tipos derivados con `std::string` debido a su naturaleza dinámica. La serialización manual a formato CSV textual permite transmisión segura y portable.
 
 #### 3.2.2 Clasificación Geográfica
 
@@ -250,7 +250,7 @@ std::string determineContinent(const glm::dvec2& coords) {
 }
 ```
 
-**Precisión:** Los rangos han sido corregidos respecto a versiones previas, utilizando coordenadas realistas para cada continente.
+**Precisión:** Los rangos utilizan coordenadas realistas para cada continente.
 
 ---
 
