@@ -61,17 +61,36 @@ Para facilitar la gestión de conexiones, se implementa la configuración SSH au
 **Archivo `~/.ssh/config`:**
 ```ssh
 Host cluster-public
-    HostName AAC15-public
+# Configuración Cluster AAC15-Configuración para los 4 nodos del cluster
+Host AAC15-public
+    Hostname 10.100.139.198
     User vmuser
     IdentityFile ~/.ssh/AAC15.key
 
-Host cluster-1
-    HostName AAC15-1
+
+Host AAC15-1
+    Hostname 192.168.117.51
     User vmuser
-    ProxyJump cluster-public
+    ProxyJump AAC15-public
     IdentityFile ~/.ssh/AAC15.key
 
-# ... (configuración similar para cluster-2, cluster-3, cluster-4)
+Host AAC15-2
+    Hostname 192.168.117.217
+    User vmuser
+    ProxyJump AAC15-public
+    IdentityFile ~/.ssh/AAC15.key
+
+Host AAC15-3
+    Hostname 192.168.117.157
+    User vmuser
+    ProxyJump AAC15-public
+    IdentityFile ~/.ssh/AAC15.key
+
+Host AAC15-4
+    Hostname 192.168.117.154
+    User vmuser
+    ProxyJump AAC15-public
+    IdentityFile ~/.ssh/AAC15.key
 ```
 
 **Comandos de acceso:**
