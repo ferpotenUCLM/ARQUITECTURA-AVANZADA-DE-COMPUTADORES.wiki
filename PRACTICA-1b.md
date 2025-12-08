@@ -851,43 +851,19 @@ target_link_libraries(libDomain PUBLIC glm::glm)
 
 ### 10.1 Logros Alcanzados
 
-✅ **Ejercicio 2a/b**: Carga y distribución completamente funcional con validación de total  
-✅ **Ejercicio 3**: Identificación de Pokémon más raro por continente y cálculo de ruta  
-✅ **Escalabilidad**: Soporte para hasta 16+ procesos con balanceo de carga  
-✅ **Robustez**: Manejo de errores, validación de archivo, parsing seguro  
-✅ **Deploy**: Scripts de transferencia y configuración SSH listos para producción  
+   **Ejercicio 2a/b**: Carga y distribución completamente funcional con validación de total    
+   **Ejercicio 3**: Identificación de Pokémon más raro por continente y cálculo de ruta  
+   **Escalabilidad**: Soporte para hasta 16+ procesos con balanceo de carga  
+   **Robustez**: Manejo de errores, validación de archivo, parsing seguro  
+   **Deploy**: Scripts de transferencia y configuración SSH listos para producción  
 
-### 10.2 Cumplimiento de Requisitos
 
-| Requisito | Puntos | Cumplimiento |
-|-----------|--------|--------------|
-| Crear ejecutable | 0.5 | ✅ CMakeLists.txt completo |
-| Configuración SSH | 0.5 | ✅ Archivo config y comandos documentados |
-| Script de transferencia | 0.5 | ✅ Comandos SCP incluidos |
-| Configuración cluster | 0.5 | ✅ Hostfile y mpirun validados |
-| Carga en root | 1.0 | ✅ CSVLoader con CellType |
-| Distribución de datos | 1.0 | ✅ Función manual con balanceo |
-| Recuento paralelo | 2.0 | ✅ Hash maps distribuidas + validación |
-| Pokémon más raro | 4.0 | ✅ Algoritmo completo con ruta voraz |
-
-**Total: 10/10 puntos**
-
-### 10.3 Mejoras Futuras
-
-1. **Serialización binaria**: Reducir overhead de parsing (30% estimado)
-2. **MPI_Gather**: Usar operaciones colectivas para recuento (simplificar código)
-3. **Comunicación asincrónica**: `MPI_Isend/Irecv` para overlapping computación-comunicación
-4. **Topología MPI**: Definir topología cartesiana para optimizar latencia
-5. **Checkpoining**: Guardar estado para largas ejecuciones
-
-### 10.4 Lecciones Aprendidas
+### 10.2 Lecciones Aprendidas
 
 - **Comunicación explícita es compleja**: Requiere planificación meticulosa para evitar deadlocks
 - **Overhead de red domina**: Para datasets pequeños, paralelismo distribuido no es eficiente
 - **Debug con MPI es difícil**: Necesario logging detallado por rank
 - **Serialización es fundamental**: No se pueden pasar estructuras complejas directamente
-
----
 
 ## 11. BIBLIOGRAFÍA
 
@@ -898,13 +874,3 @@ target_link_libraries(libDomain PUBLIC glm::glm)
 [5] **Universidad Rey Juan Carlos**. *Manual de Configuración del Cluster*. Documentación interna, 2024.  
 [6] **OpenMP Architecture Review Board**. *OpenMP Application Program Interface Version 5.2*. 2021.  
 [7] **GLM Library**. *OpenGL Mathematics*. https://github.com/g-truc/glm  
-
----
-
-## ANEXO: CÓDIGO COMPLETO MAIN.CPP
-
-```cpp
-// ... (código completo del archivo main.cpp) ...
-```
-
-**Nota:** El código completo se encuentra en el repositorio entregado, con comentarios detallados para cada función crítica.
